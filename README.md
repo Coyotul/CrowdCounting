@@ -59,6 +59,10 @@ CrowdCounting/
 ├── notebooks/
 │   └── data_exploration.ipynb   # Notebook explorare date și verificare pipeline
 ├── src/
+│   ├── models/
+│   │   ├── csrnet.py            # Arhitectura CSRNet (VGG-16 front-end + back-end dilatat) + inferență
+│   │   ├── losses.py            # DensityMSELoss (MSE pe hărți de densitate)
+│   │   └── checkpoint.py        # Salvare/încărcare checkpoint-uri .pth
 │   └── data/
 │       ├── io_utils.py          # Citire adnotări .mat și I/O HDF5 (.h5)
 │       ├── cleaning.py          # Audit integritate, curățare coordonate, split stratificat
@@ -67,7 +71,8 @@ CrowdCounting/
 │       ├── inspect_density_app.py # Instrument interactiv pentru inspecție vizuală
 │       └── pytorch_dataset.py   # Dataset PyTorch pentru antrenare (stride 8)
 ├── tests/
-│   └── test_data_pipeline.py    # Teste unitare automate
+│   ├── test_data_pipeline.py    # Teste unitare automate (date)
+│   └── test_csrnet.py           # Teste arhitectură CSRNet, loss, checkpoint-uri
 ├── requirements.txt             # Dependențe Python
 └── README.md
 ```
@@ -94,6 +99,25 @@ Scriptul generează:
 ### 3. Rulare Teste Automate
 ```bash
 python -m unittest discover -s tests -v
+```
+
+### 3b. Utilizare CSRNet (M3)
+```python
+from src.models import CSRNet, DensityMSELoss, save_checkpoint, load_checkpoint, predict_density
+
+model = CSRNet(pretrained_frontend=True)   # VGG-16 ImageNet (necesită torchvision)
+model.freeze_frontend(True)                # opțional: fine-tuning în 2 faze
+criterion = DensityMSELoss("sum")          # sau "mean" / "batch_mean"
+
+# batch["image"]: (B,3,H,W) -> model(...): (B,1,H/8,W/8) == batch["density"]
+loss = criterion(model(batch["image"]), batch["density"])
+
+save_checkpoint("checkpoints/csrnet_A.pth", model, epoch=ep, metrics={"mae": mae}, optimizer=opt)
+model, info = load_checkpoint("checkpoints/csrnet_A.pth", device="cpu")
+density, count = predict_density(model, image_tensor)   # imagine de orice dimensiune
+
+from src.models import export_onnx
+export_onnx(model, "checkpoints/csrnet_A.onnx")   # H/W/batch dinamice, verificat vs PyTorch (onnxruntime)
 ```
 
 ### 4. Inspecție Vizuală Hărți de Densitate

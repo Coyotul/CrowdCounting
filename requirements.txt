@@ -7,3 +7,7 @@ matplotlib>=3.8.0
 PyYAML>=6.0.0
 tqdm>=4.66.0
 streamlit>=1.35.0
+torch>=2.2.0
+torchvision>=0.17.0
+onnx>=1.15.0
+onnxruntime>=1.17.0
