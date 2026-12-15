@@ -65,5 +65,23 @@ class TestUIHelpers(unittest.TestCase):
         self.assertAlmostEqual(quads["pct_top_right"], 25.0, places=2)
 
 
+class TestUIInference(unittest.TestCase):
+    def test_pytorch_and_onnx_inference_match(self) -> None:
+        from pathlib import Path
+        ckpt_b = Path(__file__).resolve().parents[1] / "checkpoints" / "part_B" / "csrnet_part_B_best.pth"
+        onnx_b = Path(__file__).resolve().parents[1] / "checkpoints" / "part_B" / "csrnet_part_B_best.onnx"
+        if not ckpt_b.is_file() or not onnx_b.is_file():
+            self.skipTest("checkpoints missing")
+
+        from src.ui.inference import predict_with_onnx, predict_with_pytorch
+
+        img = np.full((120, 160, 3), 110, dtype=np.uint8)
+        d_pt, c_pt, _ = predict_with_pytorch(img, ckpt_b)
+        d_ox, c_ox, _ = predict_with_onnx(img, onnx_b)
+        self.assertEqual(d_pt.shape, (120, 160))
+        self.assertEqual(d_ox.shape, (120, 160))
+        self.assertAlmostEqual(c_pt, c_ox, delta=0.05)
+
+
 if __name__ == "__main__":
     unittest.main()

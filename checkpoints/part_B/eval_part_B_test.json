@@ -1,0 +1,16 @@
+{
+  "part": "part_B",
+  "checkpoint": "checkpoints/part_B/csrnet_part_B_best.pth",
+  "epoch": 60,
+  "device": "cuda",
+  "num_samples": 316,
+  "mae": 10.0897,
+  "mse": 295.7364,
+  "rmse": 17.197,
+  "nae": 0.0816,
+  "game_0": 10.0897,
+  "game_1": 12.8531,
+  "game_2": 17.0956,
+  "mean_inference_ms": 153.65,
+  "fps": 6.51
+}

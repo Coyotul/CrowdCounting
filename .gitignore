@@ -22,13 +22,22 @@ data/processed/part_B/
 *.npy
 *.npz
 
-# Model checkpoints & weights
-checkpoints/
+# Model checkpoints & weights (keep .pth local since >100MB; track _best.onnx + eval results)
 weights/
 *.pth
 *.pt
-*.onnx
 *.ckpt
+checkpoints/*
+!checkpoints/part_A/
+!checkpoints/part_B/
+checkpoints/part_A/*
+checkpoints/part_B/*
+!checkpoints/*/figures/
+!checkpoints/*/eval_*.json
+!checkpoints/*/train_summary_*.json
+!checkpoints/*/history_*
+!checkpoints/*/predictions_*.csv
+!checkpoints/*/*_best.onnx
 
 # Jupyter / Colab
 .ipynb_checkpoints/

@@ -1,0 +1,29 @@
+{
+  "config": {
+    "part": "part_A",
+    "manifest_dir": "data/processed/manifests",
+    "project_root": ".",
+    "output_dir": "checkpoints",
+    "epochs": 120,
+    "freeze_frontend_epochs": 5,
+    "batch_size": 8,
+    "grad_accum_steps": 1,
+    "lr": 0.0001,
+    "frontend_lr_mult": 0.1,
+    "weight_decay": 0.0001,
+    "loss_reduction": "batch_mean",
+    "crop_scale": 0.5,
+    "grad_clip": 5.0,
+    "pretrained_frontend": true,
+    "num_workers": 2,
+    "seed": 42,
+    "device": "auto",
+    "resume_from": null,
+    "export_best_onnx": true
+  },
+  "best_val_mae": 107.3016,
+  "best_checkpoint": "checkpoints/part_A/csrnet_part_A_best.pth",
+  "last_checkpoint": "checkpoints/part_A/csrnet_part_A_last.pth",
+  "onnx_path": "checkpoints/part_A/csrnet_part_A_best.onnx",
+  "history_path": "checkpoints/part_A/history_part_A.json"
+}
