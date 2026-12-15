@@ -13,6 +13,7 @@ env/
 # Raw datasets & heavy generated artifacts (too large for git)
 ShanghaiTech/
 shanghaitech_h5_empty/
+*.zip
 data/raw/
 data/processed/part_A/
 data/processed/part_B/
